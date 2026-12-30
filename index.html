@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CK師｜物理辯論賽</title>
+<meta name="claude:search" content="物理辯論賽（TYPT）的模擬賽練習工具。有照正式流程的回合計時器、正方反方評論方的提示卡與英文句型、模擬評分與總分試算、題目盤點與主講人排班、學生和老師檢核表。整個計時畫面會換成發言角色的顏色。Physics debate practice timer, IYPT-style physics fight, scoring sheet.">
+<link rel="icon" href="ck-badge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ckboy7788.github.io/app-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#timer">物理辯論賽</a>
+  <nav aria-label="頁面"><a href="#timer">計時</a><a href="#roles">角色</a><a href="#score">評分</a><a href="#team">備賽</a><a href="#coach">老師</a></nav>
+  <a class="ck-home" href="https://sites.google.com/site/ckboyphy/" target="_top" aria-label="CK師，回總入口" title="回 CK師總入口"><img src="ck-badge.svg" alt="" width="68" height="68"></a>
+</header>
+<main id="m"></main>
+<footer>
+  <p>流程、權重和次數上限依 <a href="https://typt.phy.ntnu.edu.tw/home/rule.html">TYPT 競賽規則</a>（2026/11/27 修訂）整理，正式比賽以官方公告為準。提示卡、句型和檢核表是練習建議，不是官方內容。</p>
+  <p>題目請看<a href="https://iypt.org/iypt-2027-problems/">國際賽官方頁面</a>。填寫的內容只存在這台裝置的瀏覽器裡。</p>
+  <p><a href="team/">明道隊員登入</a></p>
+</footer>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
