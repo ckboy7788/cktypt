@@ -94,15 +94,33 @@ const coach=()=>{const D=[['報名截止',2027,1,28,'1/28（四）中午 12:00']
 m.innerHTML=`<section class="dates">${D.map(x=>{const n=days(x[1],x[2],x[3]);return`<div>${x[0]}<b>${n>0?n+' 天':n==0?'今天':'已過'}</b>${x[4]}</div>`}).join('')}<div>每校上限<b>2 隊</b>每隊 3 至 5 人</div></section>
 <div class="wrap"><section class="box"><h1>帶隊老師</h1><p>第 19 屆 TYPT，日期於 2026/12/30 查自<a href="https://typt.phy.ntnu.edu.tw/">官方網站</a>。老師管進度、安全和行政，實驗設計與推導留給學生。</p></section>${checks('c',COACH)}<p><a href="handout.pdf">下載可列印的提示卡、評分表與檢核表（PDF）</a></p></div>`};
 
+/* 工具 */
+const fx=x=>x.replace(/`　(?=[A-Z])/g,'`<br>').replace(/`([^`]+)`/g,(_,c)=>`<code>${esc(c)}</code>`);
+const stepH=(k,a,i)=>{const id='t'+k+i;return`<li class="st"><h3>${a[0]}</h3><div class="sb"><ol>${a[1].map(x=>'<li>'+fx(x)+'</li>').join('')}</ol>${a[2]?`<figure class="f-${a[2]}"><a href="tools/img/${a[2]}.webp" title="看原圖"><img src="tools/img/${a[2]}.webp" alt="${esc(a[3])}" loading="lazy"></a><figcaption>${a[3]}</figcaption></figure>`:''}</div>${a[4]?`<details class="chk"><summary>核對答案</summary><p>${a[4]}</p></details>`:''}<label class="ck"><input type="checkbox" data-k="${id}" ${S.ck[id]?'checked':''}><span>這一步完成了</span></label></li>`};
+const gmsg=v=>{if(v===''||!isFinite(v))return'';v=+v;const a=Math.abs(v),n=(x,t=.06)=>Math.abs(a/x-1)<t;
+if(v<0&&n(9.8))return'大小正確，符號反了。確認 y 軸向上，並用 g = −2A。';
+if(a>=9.7&&a<=9.9)return'正確。和設定值 9.80 相差在 1% 以內。';
+if(n(4.9))return'少了一半。A 是 −½g，所以 g = −2A，要再乘 2。';
+if(n(14.7))return'大約是 1.5 倍。校正桿可能還停在畫面中間，沒有拖到黃尺兩端。';
+if(n(39.2)||n(2.45))return'差了 4 倍。影格率可能差 2 倍，因為加速度和時間的平方有關。';
+if(n(9.8,.08))return'接近，但差超過 1%。放大畫面，把校正桿兩端重新對準刻度，再檢查有沒有標歪的點。';
+return'差得比較多。依序檢查校正桿是否為 1.000 m、影格率是否為 30、單位是否為公尺和秒。'};
+const tools=()=>{const k=TOOLS[S.tool]?S.tool:'T',t=TOOLS[k];
+m.innerHTML=`<div class="tl">${Object.entries(TOOLINTRO).map(([c,[a,b]])=>`<button data-a="tool" data-v="${c}" aria-pressed="${c==k}">${a}<small>${b}</small></button>`).join('')}</div>
+<div class="wrap"><section class="box"><h1>${TOOLINTRO[k][0]}</h1><p>${t.lead}${t.time}。四個工具用同一個練習：從一段拋球影片求出重力加速度，最後做成報告和簡報。</p><div class="row dl">${t.files.map(f=>`<a href="tools/${f[0]}" download>下載${f[1]}</a>`).join('')}<a href="tools/guide.pdf">四個工具的講義 PDF</a></div><p class="mut">練習影片與數據是電腦模擬產生，設定值 g = 9.80 m/s²，只供練習。${k=='T'?'截圖取自 2026 年 12 月的測試版，正式版的按鈕位置可能略有不同。做完的 Tracker 檔若在舊版打不開，直接從練習影片做一次就好。':'選單名稱以電腦版 Microsoft 365 為準，其他版本可能略有不同。'}</p></section>
+<ol class="sts">${t.steps.map((a,i)=>stepH(k,a,i)).join('')}</ol>
+${k=='T'||k=='X'?`<section class="box gq"><h2>檢查你的 g</h2><label class="fld" for="gv">輸入練習影片算出的 g（m/s²）</label><input id="gv" inputmode="text" autocomplete="off" placeholder="例如 9.78"><p id="gm" role="status"></p></section>`:''}
+<div class="two"><section class="box"><h2>換成自己的實驗時</h2>${li(t.own)}</section><section class="box"><h2>帶隊老師：分 4 次帶</h2>${TEACH.map(x=>`<h3>${x[0]}</h3>${li(x[1])}`).join('')}</section></div></div>`};
+
 /* 路由與事件 */
-const V={timer,roles,score,team:teamPg,coach};
+const V={timer,roles,score,team:teamPg,tools,coach};
 const page=()=>V[location.hash.slice(1)]?location.hash.slice(1):'timer';
 const show=()=>{V[page()]();$$('nav a').forEach(a=>a.hash=='#'+page()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',show);
 const A={toggle,next(){if(S.i<stages().length-1)setStage(S.i+1);else{S.round=(S.round+1)%S.n;setStage(0)}timer()},back(){setStage(S.i-1);timer()},reset(){setStage(S.i);timer()},
 m30(){adjust(-3e4)},p30(){adjust(3e4)},mute(){S.mute=+!S.mute;save();timer()},jump(v){setStage(+v);timer();scrollTo(0,0)},
 final(v){S.final=+v;setStage(0);timer()},n(v){S.n=+v;S.round=Math.min(S.round,S.n-1);setStage(0);timer()},round(v){S.round=+v;setStage(0);timer()},
-role(v){S.role=v;save();roles();scrollTo(0,0)},draw(){let q;do q=Math.floor(Math.random()*QUESTIONS.length);while(q==S.q);S.q=q;save();const y=scrollY;roles();scrollTo(0,y)},
+tool(v){S.tool=v;save();tools();scrollTo(0,0)},role(v){S.role=v;save();roles();scrollTo(0,0)},draw(){let q;do q=Math.floor(Math.random()*QUESTIONS.length);while(q==S.q);S.q=q;save();const y=scrollY;roles();scrollTo(0,y)},
 clear(){S.old=S.g;S.g={};save();score();toast('已清除，可按復原')},undo(){S.g=S.old;delete S.old;save();score()},
 async copy(){try{await navigator.clipboard.writeText(text());toast('已複製')}catch{const t=$('#ct');t.hidden=false;t.value=text();t.select();toast('請長按選取文字複製')}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
@@ -111,6 +129,7 @@ if(d.t!=null){S.teams[d.t]=t.value.trim();const s=stages()[S.i],k=who(s[0]);$('.
 else if(d.g){S.g[d.g]=t.value;calc()}
 else if(d.ref!=null){S.ref[d.ref]=+t.value;calc()}
 else if(d.c=='jury'){S.jury=+t.value;save();score();return}
+else if(t.id=='gv'){$('#gm').textContent=gmsg(t.value.trim().replace(',','.').replace('−','-'));return}
 else if(d.k)S.ck[d.k]=+t.checked;
 else if(d.pn)(S.prob[d.pn]??={}).n=t.value;
 else if(d.ps){(S.prob[d.ps]??={}).s=+t.value;msgs()}
