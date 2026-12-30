@@ -8,4 +8,4 @@ TYPT 模擬賽練習工具：回合計時器、三個角色的提示卡、模擬
 - 集合：typtusers（名單）、typtcfg、typtposts（同隊可讀）、typtdata（兩隊可讀）、typtsims（模擬與文獻，老師匯入）。
 
 ## 工具頁
-`tools.js` 是 Tracker、Excel、Word、PowerPoint 引導的內容，`tools/` 是練習檔與截圖，`tools-print.html` 用來輸出 `tools/guide.pdf`。練習影片與數據為電腦模擬產生。
+`tools.js` 是 Tracker、Excel、Word、PowerPoint 引導的內容，`tools/` 是練習檔與截圖，`tools-print.html` 用來輸出 `tools/guide.pdf`。拋球練習影片與數據為電腦模擬產生；斜面影片和教學影片在老師的雲端硬碟，網站只放連結，`img` 的 cols、angle、pick、vt 截自教學影片。
